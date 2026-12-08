@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2edff">
+  <title>Hammidoku — a tiny hamster puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="petal petal-one" aria-hidden="true">✿</div>
+  <div class="petal petal-two" aria-hidden="true">✧</div>
+  <div class="petal petal-three" aria-hidden="true">❀</div>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Hammidoku home">
+        <span class="brand-mark" aria-hidden="true">🐹</span>
+        <span>hammidoku</span>
+      </a>
+      <div class="top-note"><span>✿</span> a little logic, a lot of hammy love <span>✿</span></div>
+      <button class="top-button" id="helpBtn" type="button" aria-label="How to play">?</button>
+    </header>
+
+    <main>
+      <section class="level-heading" aria-label="Level information">
+        <div class="level-side-decor" aria-hidden="true">✿</div>
+        <div class="level-center">
+          <span class="mini-label">YOUR COZY PUZZLE</span>
+          <h1>Level <span id="levelNumber">1</span></h1>
+          <div id="hearts" class="heart-row" aria-label="Three cozy hearts">♥ <span>♥</span> ♥</div>
+          <span id="difficultyBadge" class="difficulty-badge easy"><span class="difficulty-dot"></span>Easy</span>
+        </div>
+        <button class="new-level-button" id="newPuzzleBtn" type="button" aria-label="Start a new level" title="Start the next endless level">↻</button>
+      </section>
+
+      <section class="main-layout" aria-label="Hammidoku game">
+        <section class="board-card">
+          <div class="board-heading">
+            <div>
+              <span class="section-kicker">THE HAMSTER DEN <span aria-hidden="true">♡</span></span>
+              <h2>Find the perfect spots</h2>
+            </div>
+            <div class="tiny-stats"><span id="placedCount">0</span><span> / </span><span id="totalCount">6</span><span> pals · </span><span id="boardSizeBadge">6×6</span></div>
+          </div>
+
+          <div id="tokenProgress" class="token-progress" aria-label="Hamsters to place"></div>
+          <div id="regionLegend" class="region-legend" aria-label="Colored hamster dens"></div>
+          <div id="gameBoard" class="game-board" role="grid" aria-label="Hamster puzzle board"></div>
+
+          <div class="board-footer">
+            <div class="board-tip"><span class="tip-icon" aria-hidden="true">✦</span><span id="statusMessage" role="status" aria-live="polite">Place the hamster in a highlighted start box to begin!</span></div>
+            <div class="footer-meta"><span class="autosave-status" id="autosaveStatus" role="status" aria-live="polite">Saved on this device</span><div class="timer"><span aria-hidden="true">◷</span> <span id="timer">00:00</span></div></div>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="pal-card">
+            <div class="pal-photo-wrap"><img id="currentHamster" src="assets/hammy-snooze.jpg" alt="This level’s hamster"></div>
+            <div class="pal-copy">
+              <span class="section-kicker">THIS LEVEL’S HAMMY</span>
+              <h2 id="hamsterName">Sleepy</h2>
+            </div>
+            <span class="pal-flower" aria-hidden="true">✿</span>
+          </section>
+
+          <section class="rules-card">
+            <span class="section-kicker">THE COZY RULES</span>
+            <ul class="rule-list">
+              <li><span class="rule-icon row-icon">↔</span><span>One hamster in every <strong>row</strong>.</span></li>
+              <li><span class="rule-icon column-icon">↕</span><span>One hamster in every <strong>column</strong>.</span></li>
+              <li><span class="rule-icon den-icon">✿</span><span>One hamster in every colored <strong>den</strong>.</span></li>
+              <li><span class="rule-icon touch-icon">×</span><span>No touching, even diagonally!</span></li>
+            </ul>
+          </section>
+
+          <section class="tools-card">
+            <span class="section-kicker">LITTLE HELPERS</span>
+            <p class="gesture-note"><strong>Click once</strong> to mark X · <strong>double-click</strong> to place a hamster</p>
+            <button id="clearMarksBtn" class="clear-marks" type="button">Clear my X marks</button>
+            <div class="helper-buttons">
+              <button id="hintBtn" class="helper-button" type="button"><span class="helper-icon hint-icon">✧</span><span><strong>Hint</strong><small>A tiny nudge</small></span></button>
+              <button id="undoBtn" class="helper-button" type="button"><span class="helper-icon undo-icon">↶</span><span><strong>Undo</strong><small>Take that back</small></span></button>
+            </div>
+            <button id="checkBtn" class="check-button" type="button">Check my puzzle <span aria-hidden="true">♡</span></button>
+          </section>
+
+          <section class="score-card">
+            <div class="score-icon" aria-hidden="true">🌷</div>
+            <div><span class="mini-label">PUZZLES SOLVED</span><strong id="solvedCount">0</strong></div>
+            <span class="score-caption">You’re pawsome!</span>
+          </section>
+        </aside>
+      </section>
+
+      <details class="howto-card" id="howToPlay">
+        <summary>How to play Hammidoku</summary>
+        <p>Place one hamster in every row, column, and colored den without touching another hamster, even diagonally. Every den is connected and has at least two squares. Boards can be 6×6, 8×8, or 10×10. Each level has 1–3 highlighted empty start boxes. Click an empty square once to add or remove your own X; double-click to place a hamster. Completed dens get a check on their matching color chip. Your puzzle saves automatically in this browser and returns when you reopen the game.</p>
+      </details>
+    </main>
+
+    <footer class="page-footer"><span>Made with a little hammy love</span><span aria-hidden="true">♡ &nbsp; ✿ &nbsp; ♡</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
